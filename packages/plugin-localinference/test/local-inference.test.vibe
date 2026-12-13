@@ -507,6 +507,14 @@ it.effect('Share a transcript only as its consent allows, keeping the original i
   const cleanRedacted = try cleanTranscript.redact("OwnerRequester")
   assert.strictEqual(cleanRedacted.variant, "TextVariant")
   assert.isUndefined((try cleanTranscript.variant())?.audio)
+  assert.deepStrictEqual(defaultTranscriptRedactor("Call +62 812-3456-7890 or +44 20 7946 0958 or +1 415-555-0132."), {
+    text: "Call [REDACTED] or [REDACTED] or [REDACTED].",
+    detailsFound: true,
+  })
+  assert.deepStrictEqual(defaultTranscriptRedactor("Order 123456789012 on 2026-12-14."), {
+    text: "Order 123456789012 on 2026-12-14.",
+    detailsFound: false,
+  })
 })
 
 it.live('Auto-assign staged local PII detector, redact personal details and credentials across cached turns, bypass optional router on non-Latin text, and pass fail-closed PII_SCRUB validation (spec/localInference/models.md, "A slot is assigned only to an installed model whose role serves it, one slot per change"; spec/core/pseudonymSession.md, "Story: Keep substitutions reversible across repeated model calls"; spec/core/privacy.md, "Story: Publish scrub completion only after durable privacy work")', effect () => {
